@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkX | Smart Parking System</title>
+    <meta name="description" content="The future of mobility. Real-time smart parking solutions powered by AI and IoT.">
+    
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="ph-fill ph-car-profile"></i>
+                <span>ParkX</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="how-it-works.html">How it Works</a>
+                <a href="dashboard.html">Live Map</a>
+                <a href="features.html">Features</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="booking.html" class="btn btn-primary">Book a Spot</a>
+            </div>
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-toggle" id="mobile-toggle">
+                <i class="ph ph-list"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="container hero-container reveal">
+            <div class="hero-content">
+                <div class="badge">
+                    <span class="pulse"></span> Live in 15+ Cities
+                </div>
+                <h1 class="hero-title">
+                    The End of <br>
+                    <span class="text-gradient">Parking Pain.</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Real-time availability, autonomous entry, and AI-driven navigation. Book your spot before you even start the engine.
+                </p>
+                <div class="hero-cta">
+                    <a href="#" class="btn btn-primary btn-large">
+                        Find Parking Now
+                        <i class="ph ph-arrow-right"></i>
+                    </a>
+                    <a href="dashboard.html" class="btn btn-secondary btn-large">
+                        View Live Map
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-value">2M+</span>
+                        <span class="stat-label">Spots Tracked</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">14min</span>
+                        <span class="stat-label">Time Saved Daily</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">4.9/5</span>
+                        <span class="stat-label">User Rating</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Stats Showcase -->
+    <section class="dashboard-section" style="padding: 4rem 0;">
+        <div class="container reveal">
+            <div class="section-header text-center">
+                <h2 class="section-title">Live Facility Status</h2>
+                <p class="section-subtitle">Monitor real-time occupancy and congestion metrics across your supported structures.</p>
+            </div>
+            
+            <div style="max-width: 450px; margin: 0 auto;">
+                <div class="glass-card sidebar-panel">
+                    <h3>Downtown Area</h3>
+                    <p class="text-emerald" style="margin-bottom: 1.5rem;">
+                        <i class="ph ph-check-circle"></i> Low Congestion
+                    </p>
+
+                    <div class="stat-box" style="margin-bottom: 1rem;">
+                        <span class="stat-label" style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Available Spots</span>
+                        <span class="stat-value" style="display: block; font-size: 1.5rem; font-weight: 700;">435</span>
+                    </div>
+
+                    <div class="stat-box" style="margin-bottom: 1.5rem;">
+                        <span class="stat-label" style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Current Occupancy</span>
+                        <div class="progress-bar-container" style="margin: 0.5rem 0; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px;">
+                            <div class="progress-fill" style="width: 72%; height: 100%; background: var(--cyan); border-radius: 3px;"></div>
+                        </div>
+                        <span class="text-muted" style="font-size: 0.8rem; display: block; text-align: right;">72%</span>
+                    </div>
+
+                    <div class="stat-box" style="padding-top: 1rem; border-top: 1px solid var(--border-glass);">
+                        <span class="stat-label" style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Est. Evening Rate</span>
+                        <span class="stat-value" style="display: block; font-size: 1.5rem; font-weight: 700;">$4.50<span style="font-size:1rem; color: var(--text-muted)">/hr</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container reveal">
+            <div class="cta-box glass-card text-center">
+                <h2 class="cta-title">Upgrade Your Mobility Experience.</h2>
+                <p class="cta-subtitle">Join 500,000+ drivers who have upgraded to stress-free parking.</p>
+                <div class="cta-actions">
+                    <a href="#" class="btn btn-primary btn-large">Get ParkX Mobile</a>
+                    <a href="#" class="btn btn-ghost btn-large">Contact Sales (B2B)</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                     <i class="ph-fill ph-car-profile"></i>
+                    <span>ParkX</span>
+                </a>
+                <p class="footer-desc">Building the infrastructure for tomorrow's intelligent cities.</p>
+                <div class="socials">
+                    <a href="#"><i class="ph ph-twitter-logo"></i></a>
+                    <a href="#"><i class="ph ph-linkedin-logo"></i></a>
+                    <a href="#"><i class="ph ph-instagram-logo"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <div class="link-col">
+                    <h4>Product</h4>
+                    <a href="#">App</a>
+                    <a href="#">Live Map</a>
+                    <a href="#">Pricing</a>
+                    <a href="#">For Operators</a>
+                </div>
+                <div class="link-col">
+                    <h4>Company</h4>
+                    <a href="#">About</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Blog</a>
+                    <a href="#">Press</a>
+                </div>
+                <div class="link-col">
+                    <h4>Support</h4>
+                    <a href="#">Help Center</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 ParkX Mobility Technologies. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

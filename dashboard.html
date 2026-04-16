@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkX | Live Dashboard</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-body">
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container main-container">
+            <a href="index.html" class="logo">
+                <i class="ph-fill ph-car-profile"></i>
+                <span>ParkX</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="how-it-works.html">How it Works</a>
+                <a href="dashboard.html" class="active">Live Map</a>
+                <a href="features.html">Features</a>
+            </div>
+            <a href="booking.html" class="btn btn-primary">Book a Spot</a>
+        </div>
+    </nav>
+
+    <!-- Dashboard Main -->
+    <main class="dashboard-container">
+        <div class="main-container">
+            <header class="dashboard-header">
+                <h2>Live Facility Map</h2>
+                <div class="status-badge" style="background: rgba(0, 255, 136, 0.1); color: var(--emerald); padding: 0.5rem 1rem; border-radius: 20px; font-weight: 600;">
+                    <i class="ph-fill ph-check-circle"></i> System Online
+                </div>
+            </header>
+
+            <div class="main-content-wrapper" style="width: 100%;">
+                
+                <!-- Main Content Column -->
+                <div style="display: flex; flex-direction: column; gap: 1.5rem; width: 100%;">
+                    
+                    <!-- 3D Map Area (Top) -->
+                    <div class="glass-card" style="padding: 0.5rem; width: 100%; position: relative;">
+                        <div id="canvas-container">
+                            <div id="loading" class="loading-overlay">Initializing 3D Environment...</div>
+                            <div id="floating-labels-container"></div>
+                        </div>
+                    </div>
+
+                    <!-- Booking Area (Bottom) -->
+                    <div class="glass-card" id="booking-section">
+                        <h3>Reserve Your Spot <span id="selected-spot-id" class="text-cyan"></span></h3>
+                        <p class="text-muted" style="margin-bottom: 1.5rem; font-size: 0.875rem;">Select your parameters to instantly lock a space. Click an available spot on the map above to select your location.</p>
+                        <form id="quick-book-form">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                                <div class="form-group">
+                                    <label class="form-label">Vehicle Type</label>
+                                    <select class="form-control" id="qb-vehicle">
+                                        <option value="Sedan">Compact / Sedan</option>
+                                        <option value="SUV">SUV / Truck</option>
+                                        <option value="EV">EV (Charging)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Duration (Hours)</label>
+                                    <input type="number" class="form-control" id="qb-duration" min="1" max="72" value="2">
+                                </div>
+                            </div>
+                            <div class="summary-box">
+                                <div class="summary-row">
+                                    <span>Total Estimate:</span>
+                                    <span id="qb-total" class="text-emerald font-bold" style="font-size: 1.25rem;">$9.00</span>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-full mt-4">Confirm & Lock Parking Spot</button>
+                        </form>
+                    </div>
+
+                </div> <!-- End Main Content Column -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Three.js CDNs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    
+    <!-- Scripts -->
+    <script src="three-parking.js"></script>
+</body>
+</html>

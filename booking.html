@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Spot - ParkX</title>
+    
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .booking-showcase {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--cyan);
+            box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.1);
+        }
+
+        .form-control option {
+            background: var(--bg-dark);
+            color: var(--text-main);
+        }
+
+        /* Custom Radio Buttons */
+        .radio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .radio-card {
+            position: relative;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .radio-card input {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .radio-card i {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+        }
+
+        .radio-card span {
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        /* Selected state */
+        .radio-card input:checked + i,
+        .radio-card input:checked ~ span {
+            color: var(--cyan);
+        }
+
+        .radio-card input:checked ~ .radio-bg {
+            position: absolute;
+            inset: 0;
+            border: 2px solid var(--cyan);
+            border-radius: 12px;
+            background: rgba(0, 240, 255, 0.05);
+            pointer-events: none;
+        }
+
+        /* Summary Panel */
+        .summary-header {
+            border-bottom: 1px solid var(--border-glass);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+        }
+
+        .summary-row.total {
+            border-top: 1px solid var(--border-glass);
+            padding-top: 1rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--emerald);
+        }
+        
+        @media (max-width: 1024px) {
+            .booking-showcase { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .radio-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="ph-fill ph-car-profile"></i>
+                <span>ParkX</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="how-it-works.html">How it Works</a>
+                <a href="dashboard.html">Live Map</a>
+                <a href="features.html">Features</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="booking.html" class="btn btn-primary">Book a Spot</a>
+            </div>
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-toggle" id="mobile-toggle">
+                <i class="ph ph-list"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Booking Section -->
+    <section class="booking-section" style="padding-top: 150px; padding-bottom: 80px; min-height: 80vh;">
+        <div class="container reveal">
+            <div class="section-header text-center">
+                <h2 class="section-title">Reserve <span class="text-gradient">Your Spot</span></h2>
+                <p class="section-subtitle">Skip the waiting line. Pre-book your parking space and use ALPR to enter instantly.</p>
+            </div>
+            
+            <div class="booking-showcase">
+                <!-- Main Form Form -->
+                <div class="glass-card">
+                    <form id="booking-form">
+                        
+                        <div class="form-group">
+                            <label class="form-label">Location / Sector</label>
+                            <select class="form-control" id="location">
+                                <option value="Downtown Central">Downtown Central</option>
+                                <option value="Grand Luxe Hotel">Grand Luxe Hotel Sector</option>
+                                <option value="Airport Terminal 2">Airport Terminal 2</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Vehicle Type</label>
+                            <div class="radio-grid">
+                                <label class="radio-card">
+                                    <input type="radio" name="vehicle" value="Compact/Sedan" checked>
+                                    <div class="radio-bg"></div>
+                                    <i class="ph-fill ph-car-profile"></i>
+                                    <span>Compact / Sedan</span>
+                                </label>
+                                <label class="radio-card">
+                                    <input type="radio" name="vehicle" value="SUV/Truck">
+                                    <div class="radio-bg"></div>
+                                    <i class="ph-fill ph-jeep"></i>
+                                    <span>SUV / Truck</span>
+                                </label>
+                                <label class="radio-card">
+                                    <input type="radio" name="vehicle" value="EV">
+                                    <div class="radio-bg"></div>
+                                    <i class="ph-fill ph-lightning"></i>
+                                    <span>EV (Charging)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Duration (Hours)</label>
+                            <input type="number" class="form-control" id="duration" min="1" max="72" value="2">
+                        </div>
+
+                        <div class="form-group" style="margin-top: 2rem;">
+                            <label class="form-label">Payment Method</label>
+                            <div class="radio-grid">
+                                <label class="radio-card">
+                                    <input type="radio" name="payment" value="Card" checked>
+                                    <div class="radio-bg"></div>
+                                    <i class="ph-fill ph-credit-card"></i>
+                                    <span>Credit Card</span>
+                                </label>
+                                <label class="radio-card">
+                                    <input type="radio" name="payment" value="UPI">
+                                    <div class="radio-bg"></div>
+                                    <i class="ph-fill ph-qr-code"></i>
+                                    <span>UPI / QR</span>
+                                </label>
+                                <label class="radio-card">
+                                    <input type="radio" name="payment" value="Cash">
+                                    <div class="radio-bg"></div>
+                                    <i class="ph-fill ph-money"></i>
+                                    <span>Cash at Exit</span>
+                                </label>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="glass-card" style="background: rgba(0, 240, 255, 0.02)">
+                    <div class="summary-header">
+                        <h3>Booking Summary</h3>
+                    </div>
+                    
+                    <div class="summary-row">
+                        <span class="text-muted">Hourly Rate</span>
+                        <span>$4.50</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="text-muted">Duration</span>
+                        <span id="summary-duration">2 Hours</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="text-muted">Vehicle Surcharge</span>
+                        <span id="summary-surcharge">$0.00</span>
+                    </div>
+                    
+                    <div class="summary-row total">
+                        <span>Total Estimate</span>
+                        <span id="summary-total">$9.00</span>
+                    </div>
+
+                    <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 1rem; line-height: 1.4;">
+                        <i class="ph-fill ph-info"></i> By confirming, your license plate will be registered in the ALPR system for automatic gate opening.
+                    </p>
+
+                    <button class="btn btn-primary w-full mt-4 btn-large" style="margin-top: 2rem;">Confirm Reservation</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <!-- (Skipped rendering full footer links for brevity, keeping standard structure) -->
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                     <i class="ph-fill ph-car-profile"></i>
+                    <span>ParkX</span>
+                </a>
+                <p class="footer-desc">Building the infrastructure for tomorrow's intelligent cities.</p>
+            </div>
+            <div class="footer-links">
+                <div class="link-col">
+                    <h4>Product</h4>
+                    <a href="#">App</a>
+                    <a href="#">Live Map</a>
+                </div>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 ParkX Mobility Technologies. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script>
+        // Simple Booking Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const durationInput = document.getElementById('duration');
+            const vehicleInputs = document.querySelectorAll('input[name="vehicle"]');
+            
+            const sumDuration = document.getElementById('summary-duration');
+            const sumSurcharge = document.getElementById('summary-surcharge');
+            const sumTotal = document.getElementById('summary-total');
+
+            const baseRate = 4.50;
+
+            function calculatePrice() {
+                const hours = parseInt(durationInput.value) || 1;
+                let vehicleMultiplier = 1;
+                let surcharge = 0;
+
+                const selectedVehicle = document.querySelector('input[name="vehicle"]:checked').value;
+                if (selectedVehicle === 'SUV/Truck') {
+                    surcharge = 2.00; // Flat extra fee
+                } else if (selectedVehicle === 'EV') {
+                    surcharge = 5.00; // Flat charging connection fee
+                }
+
+                sumDuration.innerText = `${hours} Hour${hours > 1 ? 's' : ''}`;
+                sumSurcharge.innerText = `$${surcharge.toFixed(2)}`;
+                
+                const total = (baseRate * hours) + surcharge;
+                sumTotal.innerText = `$${total.toFixed(2)}`;
+            }
+
+            // Listeners
+            durationInput.addEventListener('input', calculatePrice);
+            vehicleInputs.forEach(input => input.addEventListener('change', calculatePrice));
+        });
+    </script>
+</body>
+</html>
